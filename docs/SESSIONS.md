@@ -12,4 +12,7 @@
 - **Verified:** `./test.sh` 137 passed, 0 failed. The mobile audit exits 0 (5 WARNs, all the
   unchanged footer links).
 - **Unverified:** the Money Metals page in a real browser (`TODO.md`).
-- **Records:** DECISIONS #17, three CHANGELOG lines, one TODO item.
+- **Records:** DECISIONS #17, four CHANGELOG lines, two TODO items (the push one ticked).
+- **Shipped:** with Pieter's OK, `github-security-sweep.sh --apply --only dep` turned on Dependabot
+  alerts for one other repo, so `--check` exits 0. Pushed `36f0921`: `site`, `security`, CodeQL and the
+  post-deploy `live` run are green, and the live build-commit is `36f0921`.
