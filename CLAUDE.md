@@ -31,7 +31,7 @@ https://patriot-package.vercel.app by Vercel's Git integration. Items are Markdo
   (`docs/DECISIONS.md` #6). The one exception is the book's seller photo (#13). The schema refuses
   an image without `imageAlt`.
 - usmint.gov and america250.org return 403 (a Cloudflare challenge) to `curl` and headless
-  Chromium. Check those links in a real browser. proudpatriots.com sometimes answers `429` from
+  Chromium. moneymetals.com returns 403 from DataDome (`x-datadome`). Check those links in a real browser. proudpatriots.com sometimes answers `429` from
   Cloudflare; the link check skips that too.
 - The book's photo is hotlinked from the seller's CDN (`imageUrl`, `docs/DECISIONS.md` #13), so the
   Playwright photo test needs the network even under `--offline`.

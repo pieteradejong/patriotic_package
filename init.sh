@@ -72,7 +72,7 @@ say "Dependencies"
 # package-lock.json and every direct dependency matches, node_modules can stay.
 STALE=1
 if [ -f node_modules/.package-lock.json ] && [ node_modules/.package-lock.json -nt package-lock.json ] \
-	&& ! node scripts/checks.mjs deps | grep -q '^FAIL'; then
+	&& ! grep -q '^FAIL' < <(node scripts/checks.mjs deps); then
 	STALE=0
 fi
 if [ "$STALE" = 0 ]; then

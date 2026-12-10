@@ -5,6 +5,16 @@ The site is unversioned (every push to `main` deploys).
 
 ## [Unreleased]
 
+### Changed
+- The silver coin is now a 1 oz American Silver Eagle (random year) with a buy link to Money
+  Metals; the U.S. Mint page is its second link. No price is shown, because it follows silver
+  (DECISIONS #17).
+- The outbound link check gives a SKIP, not a FAIL, for a DataDome bot challenge (a 403 or 429 with
+  `x-datadome`), as it does for Cloudflare (DECISIONS #17).
+
+### Fixed
+- A card whose links wrap onto two lines no longer has a gap between them (DECISIONS #17).
+
 ### Added
 - The history book is now a specific one: Andrew Prescott's "250 Years of American History" from
   Proud Patriots, $99.99. Its card has a byline (author, pages, format), the seller's photo loaded

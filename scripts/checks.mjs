@@ -187,7 +187,7 @@ function links() {
 // Every outbound URL answers. From the built page when there is one (what visitors
 // click), else from the item files; plus every source page in CREDITS.md. One retry
 // on a network error or 5xx. A host answering a bot challenge (403 or 429 from
-// Cloudflare) cannot be judged from a script and is skipped with that reason, never passed.
+// Cloudflare or DataDome) cannot be judged from a script and is skipped with that reason, never passed.
 async function network() {
 	const urls = new Map();
 	const fromDist = process.argv[3] === 'dist' && existsSync('dist/index.html');
@@ -206,7 +206,7 @@ async function network() {
 		}
 		if (r instanceof Error) fail(`${u} (${from}): ${r.cause?.code ?? r.message}`);
 		else if (r.ok) pass(`${r.status} ${u}`);
-		else if ([403, 429].includes(r.status) && (r.headers.get('cf-mitigated') || r.headers.get('server') === 'cloudflare')) skip(`${u} (${from}) answers a bot challenge; check it in a browser`);
+		else if ([403, 429].includes(r.status) && (r.headers.get('cf-mitigated') || r.headers.get('server') === 'cloudflare' || r.headers.get('x-datadome'))) skip(`${u} (${from}) answers a bot challenge; check it in a browser`);
 		else fail(`${r.status} ${u} (${from})`);
 	}));
 	pass(`${urls.size} outbound URLs checked (${fromDist ? 'from the built page' : 'from the item files'} and CREDITS.md)`);

@@ -299,3 +299,28 @@ cover/contain split stand. Rejected:
   credit `Lisa Hupp/USFWS`.
 - Screenshots at 375, 1280 and 1920px show the whole eagle, level, facing the viewer, eyes and
   beak sharp.
+
+## 17. The silver coin is bought at Money Metals, random year, with no price on the card
+**Date:** 2026-12-10
+**Context:** Pieter picked a shop for the silver coin: Money Metals' "1 oz American Silver Eagle
+(Random Year)". The card linked only to the U.S. Mint, which does not sell bullion Eagles to the
+public (#12).
+**Decision:** `silver-coin.md` gets the Money Metals page as its buy `link` and keeps the U.S. Mint
+page as `about` (#14), with `source: Money Metals` and a byline. No `priceUsd`: a bullion coin's
+price follows silver every day, so a number on the card would be wrong within a day
+(`docs/package-builder.md` § Constraints). The public-domain Mint photo stays (#6). moneymetals.com
+answers scripts with a DataDome 403 (`x-datadome: protected`), so the outbound check now treats a
+403 or 429 that carries `x-datadome` as a bot challenge and gives it a SKIP, the same way it handles Cloudflare (#14).
+The wrapped `.meta` row loses its 1 rem row gap, so two stacked links don't leave a hole in
+the card. Rejected:
+- APMEX, named as an example in #12: Pieter chose Money Metals.
+- A fixed `priceUsd`: it goes stale.
+- Allowing a plain 403 from any host: that would hide a link that has really gone dead.
+**Verified:**
+- `./test.sh` → `137 passed, 0 failed, 1 warnings, 5 skipped`, including `SKIP
+  https://www.moneymetals.com/1-oz-american-silver-eagle-random-year/262 (page) answers a bot
+  challenge` and `PASS every card links to the URLs in its item file`.
+- `curl -I` of the Money Metals URL → `403` with `x-datadome: protected`.
+- Mobile audit on the home page, 6 device profiles → exit 0, `0 FAIL · 5 WARN` (the footer links,
+  unchanged). iPad and iPhone SE screenshots show the card with both links.
+- In a browser: NOT YET (`TODO.md`).

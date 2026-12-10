@@ -166,7 +166,7 @@ if [ -n "$LIVE_URL" ]; then
 	[ "$canon" = "$CANONICAL" ] && pass "canonical URL is $canon" || fail "canonical URL is '$canon' (expected $CANONICAL)"
 	missing=""
 	for id in $(item_ids); do
-		echo "$html" | grep -q "data-item=\"$id\"" || missing="$missing $id"
+		grep -q "data-item=\"$id\"" <<<"$html" || missing="$missing $id"
 	done
 	[ -z "$missing" ] && pass "every content item is on the live page" || fail "items missing from the live page:$missing"
 	bad_img=""; n_img=0
@@ -179,7 +179,7 @@ if [ -n "$LIVE_URL" ]; then
 	if [ "$n_img" -eq 0 ]; then fail "no images on the live page"
 	elif [ -z "$bad_img" ]; then pass "all $n_img images on the live page are served"
 	else fail "images not served:$bad_img"; fi
-	if echo "$html" | grep -q '<vercel-analytics'; then
+	if grep -q '<vercel-analytics' <<<"$html"; then
 		pass "analytics component present"
 		code=$(curl -s -o /dev/null --max-time 15 -w "%{http_code}" "$LIVE_URL/_vercel/insights/script.js")
 		[ "$code" = "200" ] && pass "analytics script served" \
@@ -240,7 +240,7 @@ for s in $SCRIPTS; do
 	else
 		fail "$s has a syntax error: $(head -1 "$TMP_DIR/syntax")"
 	fi
-	head -1 "$s" | grep -qx '#!/usr/bin/env bash' && pass "$s shebang is #!/usr/bin/env bash" || fail "$s shebang is not #!/usr/bin/env bash"
+	grep -qx '#!/usr/bin/env bash' < <(head -1 "$s") && pass "$s shebang is #!/usr/bin/env bash" || fail "$s shebang is not #!/usr/bin/env bash"
 	out=$(./"$s" --help 2>&1) && [ -n "$out" ] && pass "$s --help prints its header" || fail "$s --help failed or printed nothing"
 done
 if command -v shellcheck >/dev/null 2>&1; then

@@ -27,7 +27,7 @@ The items are offered by other shops. The site does not hold stock.
 
 | Item (examples) | Who sells it (examples, to verify per item) | What that means |
 |---|---|---|
-| 1 oz American Silver Eagle | Bullion dealers such as APMEX and its competitors; the U.S. Mint sells only the collector (proof / uncirculated) versions direct | Price moves with silver every day; several competing offers per coin |
+| 1 oz American Silver Eagle | Chosen: Money Metals, random year (DECISIONS #17). Bullion dealers such as APMEX and its competitors; the U.S. Mint sells only the collector (proof / uncirculated) versions direct | Price moves with silver every day; several competing offers per coin |
 | U.S. Mint proof set | U.S. Mint, then dealers | Fixed list price at the Mint; can sell out |
 | Founding-document facsimiles, Federalist Papers, history book | Bookshops, museum shops, general marketplaces | Many offers, stable prices |
 | Liberty Bell replica, framed newspaper reproduction | Gift and museum shops, marketplaces | Quality varies; needs curation |
