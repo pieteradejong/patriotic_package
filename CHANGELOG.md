@@ -14,6 +14,8 @@ The site is unversioned (every push to `main` deploys).
 
 ### Fixed
 - A card whose links wrap onto two lines no longer has a gap between them (DECISIONS #17).
+- `./test.sh` passes under newer shellcheck: `init.sh` and `test.sh` no longer pipe into `grep -q`
+  under pipefail (SC2337).
 
 ### Added
 - The history book is now a specific one: Andrew Prescott's "250 Years of American History" from
