@@ -11,3 +11,4 @@
 - [x] See the `site` and post-deploy `live` runs for `25d1285` (new eagle-and-flag header) go green, 2026-10-21 — docs/DECISIONS.md #15 — done 2026-10-21: push, security and deployment_status runs green; live build-commit is 25d1285
 - [x] See the `site`, `security` and post-deploy runs for `185ecfc` (facing, larger header eagle) go green and the live build-commit reads 185ecfc, 2026-10-21 — docs/DECISIONS.md #16 — done 2026-10-21: push, security and deployment_status runs green; live build-commit is 185ecfc
 - [ ] Open the Money Metals silver Eagle link in a browser and confirm it is the 1 oz random-year product page (DataDome blocks scripts), 2026-12-10 — docs/DECISIONS.md #17
+- [ ] Push 3d59f33 and 2f8cf80 (silver coin, SC2337) once `github-security-sweep.sh --check` exits 0 (it fails on another repo: austin-explore Dependabot alerts off), then watch the site, security and live runs, 2026-12-10 — docs/DECISIONS.md #17
