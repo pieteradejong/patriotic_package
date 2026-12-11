@@ -6,6 +6,7 @@ The site is unversioned (every push to `main` deploys).
 ## [Unreleased]
 
 ### Changed
+- `test.sh` runs on the verbose runner (dotfiles D111): preamble, [n/N] steps, last output lines, state emoji; `-v` streams (default under CI), `-q`, `--list`, `<step>`, `NO_EMOJI=1`.
 - The silver coin is now a 1 oz American Silver Eagle (random year) with a buy link to Money
   Metals; the U.S. Mint page is its second link. No price is shown, because it follows silver
   (DECISIONS #17).
